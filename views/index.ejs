@@ -1,0 +1,30 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inventario Empinado</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <main class = "container">
+        <p>
+            <h1>Existencias:</h1>
+            <a class="button" href="/new">New Item</a>
+        </p>
+    
+        <% items.forEach((item, id) => { %>
+            <a class="item">
+                <p class="item-meta">
+                    <span class="item-name"><%= item.item %></span>
+
+                </p>
+                <p class="item-type">
+                    <span class="item-brand"><%= item.brand %></span>
+                    <span class="item-type"><%= item.type %></span>
+                    
+                </p>
+            </a>
+        <% }); %>
+    </main>
+</body>
+</html>

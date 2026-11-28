@@ -1,0 +1,38 @@
+<html>
+  <head>
+    <title>New Item</title>
+  </head>
+  <body>
+    <!-- <% if (locals.errors) { %>
+      <ul>
+        <% errors.forEach((error) => { %>
+          <li><%= error.msg %></li>
+        <% }); %>
+      </ul>
+    <% } %> -->
+
+    <form method="POST" action="/new">
+      <div>
+        Item:
+        <input name="itemName" />
+      </div>
+      <div>
+        Brand:
+        <select name="itemBrand">
+          <% brands.forEach((brand) => { %>
+            <option value="<%= brand.name %>"><%= brand.name %></option>
+          <% }); %>
+        </select>
+      </div>
+      <div>
+        Type:
+        <select name="itemType">
+          <% types.forEach((type) => { %>
+            <option value="<%= type.name %>"><%= type.name %></option>
+          <% }); %>
+        </select>
+      </div>
+      <button>Add</button>
+    </form>
+  </body>
+</html>
