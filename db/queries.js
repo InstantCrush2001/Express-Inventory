@@ -1,5 +1,6 @@
 const pool = require("./pool");
 
+// QUERIES ITEMS
 async function getAllItems() {
   const { rows } = await pool.query("SELECT * FROM tools");
   return rows;
@@ -17,16 +18,6 @@ async function getItem(id) {
   return rows[0];
 }
 
-async function getBrands() {
-  const { rows } = await pool.query("SELECT * FROM brands");
-  return rows;
-}
-
-async function getTypes() {
-  const { rows } = await pool.query("SELECT * FROM types");
-  return rows;
-}
-
 async function updateItem(id, item, brand, type) {
   await pool.query(
     "UPDATE tools SET item = $1, brand = $2, type = $3 WHERE id = $4",
@@ -38,6 +29,23 @@ async function deleteItem(id) {
   await pool.query("DELETE FROM tools WHERE id = $1", [id]);
 }
 
+// QUERIES BRANDS
+async function getBrands() {
+  const { rows } = await pool.query("SELECT * FROM brands");
+  return rows;
+}
+
+async function getBrand(id) {
+  const { rows } = await pool.query("SELECT * FROM brands WHERE id = $1", [id]);
+  return rows[0];
+}
+
+// QUERIES TYPES
+async function getTypes() {
+  const { rows } = await pool.query("SELECT * FROM types");
+  return rows;
+}
+
 module.exports = {
   getAllItems,
   insertItem,
@@ -46,4 +54,5 @@ module.exports = {
   getItem,
   updateItem,
   deleteItem,
+  getBrand,
 };

@@ -2,7 +2,7 @@ const db = require("../db/queries");
 
 async function getItems(req, res) {
   let items = await db.getAllItems();
-  res.render("index", { items: items });
+  res.render("items", { items: items });
 }
 
 async function getNewItem(req, res) {

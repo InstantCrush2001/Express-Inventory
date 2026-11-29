@@ -1,0 +1,16 @@
+<%- include('header', {title: 'Types | Inventario Empinado'}) %>
+    <main class = "container">
+        <p>
+            <h1>Types:</h1>
+            <a class="button" href="/new">New Type</a>
+        </p>
+    
+        <% types.forEach((type, id) => { %>
+            <a class="item" href="/types/<%= type.id %>">
+                <p class="item-meta">
+                    <span class="item-name"><%= type.name %></span>
+
+                </p>
+            </a>
+        <% }); %>
+    </main>

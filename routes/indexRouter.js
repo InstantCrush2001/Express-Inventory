@@ -7,7 +7,7 @@ const {
   deleteItemPost,
   updateItemGet,
   updateItemPost,
-} = require("../controllers/Controller");
+} = require("../controllers/itemsController");
 
 const indexRouter = Router();
 

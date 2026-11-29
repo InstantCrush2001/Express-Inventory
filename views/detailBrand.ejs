@@ -1,0 +1,18 @@
+<%- include('header', {title: item.name}) %>
+  <body>
+    <main>
+      <a href="/">Back</a>
+      <div class="detail-container">
+        <h1 class="detail-name"><%= item.name %></h1>
+        <!-- <p class="detail-brand">Brand: <%= item.brand %></p> -->
+      </div>
+      <div>
+        <form method="GET" action="/brands/<%= item.id %>/update">
+          <button>Update Brand</button>
+        </form>
+        <form method="POST" action="/brands/<%= item.id %>/delete">
+          <button>Delete Brand</button>
+        </form>
+      </div>
+    </main>
+  </body>
