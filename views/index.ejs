@@ -13,14 +13,13 @@
         </p>
     
         <% items.forEach((item, id) => { %>
-            <a class="item">
+            <a class="item" href="/item/<%= item.id %>">
                 <p class="item-meta">
                     <span class="item-name"><%= item.item %></span>
 
                 </p>
                 <p class="item-type">
                     <span class="item-brand"><%= item.brand %></span>
-                    <span class="item-type"><%= item.type %></span>
                     
                 </p>
             </a>

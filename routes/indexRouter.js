@@ -3,16 +3,27 @@ const {
   getItems,
   getNewItem,
   postNewItem,
+  getItemDetail,
+  deleteItemPost,
+  updateItemGet,
+  updateItemPost,
 } = require("../controllers/Controller");
 
 const indexRouter = Router();
 
+// READ
 indexRouter.get("/", getItems);
+indexRouter.get("/item/:id", getItemDetail);
 
+// CREATE
 indexRouter.get("/new", getNewItem);
-
 indexRouter.post("/new", postNewItem);
 
-// indexRouter.get("/message/:id", getMessageDetail);
+// UPDATE
+indexRouter.get("/item/:id/update", updateItemGet);
+indexRouter.post("/item/:id/update", updateItemPost);
+
+// DELETE
+indexRouter.post("/item/:id/delete", deleteItemPost);
 
 module.exports = indexRouter;

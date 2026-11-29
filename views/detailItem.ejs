@@ -1,0 +1,23 @@
+<html>
+  <head>
+    <title><%= item.item %></title>
+  </head>
+  <body>
+    <main>
+      <a href="/">Back</a>
+      <div class="detail-container">
+        <h1 class="detail-name"><%= item.item %></h1>
+        <p class="detail-brand">Brand: <%= item.brand %></p>
+        <p class="detail-type">Type: <%= item.type %></p>
+      </div>
+      <div>
+        <form method="GET" action="/item/<%= item.id %>/update">
+          <button>Update Item</button>
+        </form>
+        <form method="POST" action="/item/<%= item.id %>/delete">
+          <button>Delete Item</button>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>
