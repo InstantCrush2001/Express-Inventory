@@ -12,10 +12,10 @@ typeRouter.get("/new", typesController.getNewType);
 typeRouter.post("/new", typesController.postNewType);
 
 // // UPDATE
-// brandRouter.get("/item/:id/update", updateItemGet);
-// brandRouter.post("/item/:id/update", updateItemPost);
+typeRouter.get("/item/:id/update", typesController.updateTypeGet);
+typeRouter.post("/item/:id/update", typesController.updateTypePost);
 
 // // DELETE
-// brandRouter.post("/item/:id/delete", deleteItemPost);
+typeRouter.post("/item/:id/delete", typesController.deleteTypePost);
 
 module.exports = typeRouter;

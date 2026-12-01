@@ -21,4 +21,31 @@ async function postNewType(req, res) {
   res.redirect("/types");
 }
 
-module.exports = { getAllTypes, getTypeDetail, getNewType, postNewType };
+async function updateTypeGet(req, res) {
+  const { id } = req.params;
+  const item = await db.getType(id);
+  res.render("updateBrand", { item: item, data: "types" });
+}
+
+async function updateTypePost(req, res) {
+  const { id } = req.params;
+  const { itemName } = req.body;
+  await db.updateType(id, itemName);
+  res.redirect(`/types/item/${id}`);
+}
+
+async function deleteTypePost(req, res) {
+  const itemId = req.params.id;
+  await db.deleteTypeItem(itemId);
+  res.redirect("/types");
+}
+
+module.exports = {
+  getAllTypes,
+  getTypeDetail,
+  getNewType,
+  postNewType,
+  deleteTypePost,
+  updateTypeGet,
+  updateTypePost,
+};

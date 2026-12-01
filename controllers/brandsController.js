@@ -24,7 +24,7 @@ async function getBrandDetail(req, res) {
 async function updateBrandGet(req, res) {
   const { id } = req.params;
   const item = await db.getBrand(id);
-  res.render("updateBrand", { item });
+  res.render("updateBrand", { item: item, data: "brands" });
 }
 
 async function updateBrandPost(req, res) {

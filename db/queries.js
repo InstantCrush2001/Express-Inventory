@@ -81,6 +81,28 @@ async function insertType(name) {
   await pool.query("INSERT INTO types (name) VALUES ($1)", [name]);
 }
 
+async function updateType(id, name) {
+  const { rows } = await pool.query("SELECT * FROM types WHERE id = $1", [id]);
+  const prevName = rows[0].name;
+  await pool.query("UPDATE types SET name = $1 WHERE id = $2", [name, id]);
+
+  await pool.query("UPDATE tools SET type = $1 WHERE type = $2", [
+    name,
+    prevName,
+  ]);
+}
+
+async function deleteTypeItem(id) {
+  const { rows } = await pool.query("SELECT name FROM types WHERE id = $1", [
+    id,
+  ]);
+  const name = rows[0].name;
+  await pool.query("UPDATE tools SET type = 'Sin tipo' WHERE type = $1", [
+    name,
+  ]);
+  await pool.query("DELETE FROM types WHERE id = $1", [id]);
+}
+
 module.exports = {
   getAllItems,
   insertItem,
@@ -95,4 +117,6 @@ module.exports = {
   deleteBrandItem,
   getType,
   insertType,
+  deleteTypeItem,
+  updateType,
 };
