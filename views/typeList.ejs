@@ -2,11 +2,11 @@
     <main class = "container">
         <p>
             <h1>Types:</h1>
-            <a class="button" href="/new">New Type</a>
+            <a class="button" href="/types/new">New Type</a>
         </p>
     
         <% types.forEach((type, id) => { %>
-            <a class="item" href="/types/<%= type.id %>">
+            <a class="item" href="/types/item/<%= type.id %>">
                 <p class="item-meta">
                     <span class="item-name"><%= type.name %></span>
 

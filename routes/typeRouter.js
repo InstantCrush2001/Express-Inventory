@@ -5,11 +5,11 @@ const typeRouter = Router();
 
 // READ
 typeRouter.get("/", typesController.getAllTypes);
-// typeRouter.get("/:id", brandsController.getBrandDetail);
+typeRouter.get("/item/:id", typesController.getTypeDetail);
 
 // // CREATE
-// brandRouter.get("/new", getNewItem);
-// brandRouter.post("/new", postNewItem);
+typeRouter.get("/new", typesController.getNewType);
+typeRouter.post("/new", typesController.postNewType);
 
 // // UPDATE
 // brandRouter.get("/item/:id/update", updateItemGet);

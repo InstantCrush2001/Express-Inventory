@@ -72,6 +72,15 @@ async function getTypes() {
   return rows;
 }
 
+async function getType(id) {
+  const { rows } = await pool.query("SELECT * FROM types WHERE id = $1", [id]);
+  return rows[0];
+}
+
+async function insertType(name) {
+  await pool.query("INSERT INTO types (name) VALUES ($1)", [name]);
+}
+
 module.exports = {
   getAllItems,
   insertItem,
@@ -84,4 +93,6 @@ module.exports = {
   insertBrand,
   updateBrand,
   deleteBrandItem,
+  getType,
+  insertType,
 };

@@ -1,4 +1,4 @@
-<%- include('header', {title: 'Add new brand'}) %>
+<%- include('header', {title: 'Add new ' + data}) %>
   <body>
     <!-- <% if (locals.errors) { %>
       <ul>
@@ -7,10 +7,10 @@
         <% }); %>
       </ul>
     <% } %> -->
-    <form method="POST" action="/brands/new">
+    <form method="POST" action="/<%= data %>s/new">
       <div>
-        Brand's name:
-        <input name="brandName" />
+        <%= data %>'s name:
+        <input name="itemName" />
       </div>
       <button>Add</button>
     </form>
