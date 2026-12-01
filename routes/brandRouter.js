@@ -5,17 +5,17 @@ const brandRouter = Router();
 
 // READ
 brandRouter.get("/", brandsController.getAllBrands);
-brandRouter.get("/brands/:id", brandsController.getBrandDetail);
+brandRouter.get("/item/:id", brandsController.getBrandDetail);
 
 // // CREATE
-// brandRouter.get("/new", getNewItem);
-// brandRouter.post("/new", postNewItem);
+brandRouter.get("/new", brandsController.getNewBrand);
+brandRouter.post("/new", brandsController.postNewBrand);
 
 // // UPDATE
 // brandRouter.get("/item/:id/update", updateItemGet);
 // brandRouter.post("/item/:id/update", updateItemPost);
 
 // // DELETE
-// brandRouter.post("/item/:id/delete", deleteItemPost);
+brandRouter.post("/:id/delete", brandsController.deleteBrandPost);
 
 module.exports = brandRouter;

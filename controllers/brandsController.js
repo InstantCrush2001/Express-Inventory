@@ -5,17 +5,15 @@ async function getAllBrands(req, res) {
   res.render("brandList", { brands: brands });
 }
 
-// async function getNewBrand(req, res) {
-//   let brands = await db.getBrands();
-//   let types = await db.getTypes();
-//   res.render("newItem", { brands: brands, types: types });
-// }
+async function getNewBrand(req, res) {
+  res.render("newBrand");
+}
 
-// async function postNewBrand(req, res) {
-//   const { itemName, itemBrand, itemType } = req.body;
-//   await db.insertItem(itemName, itemBrand, itemType);
-//   res.redirect("/");
-// }
+async function postNewBrand(req, res) {
+  const { brandName } = req.body;
+  await db.insertBrand(brandName);
+  res.redirect("/brands");
+}
 
 async function getBrandDetail(req, res) {
   const itemId = req.params.id;
@@ -38,10 +36,16 @@ async function getBrandDetail(req, res) {
 //   res.redirect(`/item/${id}`);
 // }
 
-// async function deleteBrandPost(req, res) {
-//   const itemId = req.params.id;
-//   await db.deleteItem(itemId);
-//   res.redirect("/");
-// }
+async function deleteBrandPost(req, res) {
+  const itemId = req.params.id;
+  await db.deleteBrandItem(itemId);
+  res.redirect("/");
+}
 
-module.exports = { getAllBrands, getBrandDetail };
+module.exports = {
+  getAllBrands,
+  getBrandDetail,
+  deleteBrandPost,
+  postNewBrand,
+  getNewBrand,
+};

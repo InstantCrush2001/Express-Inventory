@@ -1,0 +1,18 @@
+<%- include('header', {title: 'Add new brand'}) %>
+  <body>
+    <!-- <% if (locals.errors) { %>
+      <ul>
+        <% errors.forEach((error) => { %>
+          <li><%= error.msg %></li>
+        <% }); %>
+      </ul>
+    <% } %> -->
+    <form method="POST" action="/brands/new">
+      <div>
+        Brand's name:
+        <input name="brandName" />
+      </div>
+      <button>Add</button>
+    </form>
+  </body>
+
