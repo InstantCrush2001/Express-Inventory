@@ -12,10 +12,10 @@ brandRouter.get("/new", brandsController.getNewBrand);
 brandRouter.post("/new", brandsController.postNewBrand);
 
 // // UPDATE
-// brandRouter.get("/item/:id/update", updateItemGet);
-// brandRouter.post("/item/:id/update", updateItemPost);
+brandRouter.get("/item/:id/update", brandsController.updateBrandGet);
+brandRouter.post("/item/:id/update", brandsController.updateBrandPost);
 
 // // DELETE
-brandRouter.post("/:id/delete", brandsController.deleteBrandPost);
+brandRouter.post("/item/:id/delete", brandsController.deleteBrandPost);
 
 module.exports = brandRouter;

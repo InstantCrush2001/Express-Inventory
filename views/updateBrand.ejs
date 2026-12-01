@@ -1,0 +1,8 @@
+<%- include('header', {title: 'Update brand'}) %>
+<form method="POST" action="/brands/item/<%= item.id %>/update">
+  <div>
+    Item:
+    <input name="itemName" value="<%= item.name %>" />
+  </div>
+  <button>Save</button>
+</form>

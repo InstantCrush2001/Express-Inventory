@@ -21,20 +21,18 @@ async function getBrandDetail(req, res) {
   res.render("detailBrand", { item: selectedItem });
 }
 
-// async function updateBrandGet(req, res) {
-//   const { id } = req.params;
-//   const item = await db.getItem(id);
-//   const brands = await db.getBrands();
-//   const types = await db.getTypes();
-//   res.render("updateItem", { item, brands, types });
-// }
+async function updateBrandGet(req, res) {
+  const { id } = req.params;
+  const item = await db.getBrand(id);
+  res.render("updateBrand", { item });
+}
 
-// async function updateBrandPost(req, res) {
-//   const { id } = req.params;
-//   const { itemName, itemBrand, itemType } = req.body;
-//   await db.updateItem(id, itemName, itemBrand, itemType);
-//   res.redirect(`/item/${id}`);
-// }
+async function updateBrandPost(req, res) {
+  const { id } = req.params;
+  const { itemName } = req.body;
+  await db.updateBrand(id, itemName);
+  res.redirect(`/brands/item/${id}`);
+}
 
 async function deleteBrandPost(req, res) {
   const itemId = req.params.id;
@@ -48,4 +46,6 @@ module.exports = {
   deleteBrandPost,
   postNewBrand,
   getNewBrand,
+  updateBrandGet,
+  updateBrandPost,
 };

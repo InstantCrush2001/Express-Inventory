@@ -7,10 +7,10 @@
         <!-- <p class="detail-brand">Brand: <%= item.brand %></p> -->
       </div>
       <div>
-        <form method="GET" action="/brands/<%= item.id %>/update">
+        <form method="GET" action="/brands/item/<%= item.id %>/update">
           <button>Update Brand</button>
         </form>
-        <form method="POST" action="/brands/<%= item.id %>/delete">
+        <form method="POST" action="/brands/item/<%= item.id %>/delete">
           <button>Delete Brand</button>
         </form>
       </div>

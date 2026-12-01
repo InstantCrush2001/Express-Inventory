@@ -44,12 +44,23 @@ async function insertBrand(name) {
   await pool.query("INSERT INTO brands (name) VALUES ($1)", [name]);
 }
 
+async function updateBrand(id, name) {
+  const { rows } = await pool.query("SELECT * FROM brands WHERE id = $1", [id]);
+  const prevName = rows[0].name;
+  await pool.query("UPDATE brands SET name = $1 WHERE id = $2", [name, id]);
+
+  await pool.query("UPDATE tools SET brand = $1 WHERE brand = $2", [
+    name,
+    prevName,
+  ]);
+}
+
 async function deleteBrandItem(id) {
   const { rows } = await pool.query("SELECT name FROM brands WHERE id = $1", [
     id,
   ]);
   const name = rows[0].name;
-  await pool.query("UPDATE tools SET BRAND = 'Sin marca' WHERE brand = $1", [
+  await pool.query("UPDATE tools SET brand = 'Sin marca' WHERE brand = $1", [
     name,
   ]);
   await pool.query("DELETE FROM brands WHERE id = $1", [id]);
@@ -71,5 +82,6 @@ module.exports = {
   deleteItem,
   getBrand,
   insertBrand,
+  updateBrand,
   deleteBrandItem,
 };
