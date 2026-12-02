@@ -1,28 +1,30 @@
 <%- include('header', {title: 'Update item'}) %>
-<form method="POST" action="/item/<%= item.id %>/update">
-  <div>
-    Item:
-    <input name="itemName" value="<%= item.item %>" />
-  </div>
-  <div>
-    Brand:
-    <select name="itemBrand">
-      <% brands.forEach((brand) => { %>
-        <option value="<%= brand.name %>" <%= brand.name === item.brand ? "selected" : "" %>>
-          <%= brand.name %>
-        </option>
-      <% }); %>
-    </select>
-  </div>
-  <div>
-    Item:
-    <select name="itemType">
-      <% types.forEach((type) => { %>
-        <option value="<%= type.name %>" <%= type.name === item.type ? "selected" : "" %>>
-          <%= type.name %>
-        </option>
-      <% }); %>
-    </select>
-  </div>
-  <button>Save</button>
-</form>
+<main class="container">
+  <form class="form" method="POST" action="/item/<%= item.id %>/update">
+    <div class="form-field">
+      <label for="itemName">Nombre</label>
+      <input name="itemName" value="<%= item.item %>" />
+    </div>
+    <div class="form-field">
+      <label for="itemBrand">Marca</label>
+      <select name="itemBrand">
+        <% brands.forEach((brand) => { %>
+          <option value="<%= brand.name %>" <%= brand.name === item.brand ? "selected" : "" %>>
+            <%= brand.name %>
+          </option>
+        <% }); %>
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="itemType">Tipo</label>
+      <select name="itemType">
+        <% types.forEach((type) => { %>
+          <option value="<%= type.name %>" <%= type.name === item.type ? "selected" : "" %>>
+            <%= type.name %>
+          </option>
+        <% }); %>
+      </select>
+    </div>
+    <button class="button">Guardar</button>
+  </form>
+</main>

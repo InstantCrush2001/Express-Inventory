@@ -1,10 +1,11 @@
 <%- include('header', {title: 'Inventario Empinado'}) %>
     <main class = "container">
-        <p>
+        <div class="page-header">
             <h1>Existencias:</h1>
-            <a class="button" href="/new">New Item</a>
-        </p>
-    
+            <a class="button" href="/new">Añadir Item</a>
+        </div>
+
+        <div class="items">
         <% items.forEach((item, id) => { %>
             <a class="item" href="/item/<%= item.id %>">
                 <p class="item-meta">
@@ -17,4 +18,5 @@
                 </p>
             </a>
         <% }); %>
+        </div>
     </main>

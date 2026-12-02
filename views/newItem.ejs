@@ -7,28 +7,31 @@
         <% }); %>
       </ul>
     <% } %> -->
-    <form method="POST" action="/new">
-      <div>
-        Item:
-        <input name="itemName" />
+    <main class="container">
+      <h1>Añadir Item</h1>
+      <form class="form" method="POST" action="/new">
+      <div class="form-field">
+        <label for="itemName">Item</label>
+        <input id="itemName" name="itemName" />
       </div>
-      <div>
-        Brand:
-        <select name="itemBrand">
+      <div class="form-field">
+        <label for="itemBrand" >Marca</label>
+        <select id="itemBrand" name="itemBrand">
           <% brands.forEach((brand) => { %>
             <option value="<%= brand.name %>"><%= brand.name %></option>
           <% }); %>
         </select>
       </div>
-      <div>
-        Type:
-        <select name="itemType">
+      <div class="form-field">
+        <label for="itemType" >Tipo</label>
+        <select id="itemType" name="itemType">
           <% types.forEach((type) => { %>
             <option value="<%= type.name %>"><%= type.name %></option>
           <% }); %>
         </select>
       </div>
-      <button>Add</button>
+      <button class="button">Añadir</button>
     </form>
+    </main>
   </body>
 

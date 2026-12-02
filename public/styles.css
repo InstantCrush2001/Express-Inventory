@@ -1,8 +1,156 @@
-.item {
-  padding: 12px 16px;
-  margin-bottom: 12px;
-  border: 1px solid;
-  display: block;
-  color: inherit;
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.page-header h1 {
+  margin: 0;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.container h1 {
+  text-align: center;
+}
+
+.button {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1px solid black;
+  color: black;
   text-decoration: none;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+.items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.item {
+  display: block;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid black;
+  color: black;
+  text-decoration: none;
+  margin-top: 0;
+}
+
+.item-name {
+  font-weight: bold;
+}
+
+.item-brand {
+  font-size: 0.9em;
+  color: gray;
+}
+
+header {
+  border-bottom: 1px solid black;
+}
+
+.header-inner {
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-weight: bold;
+  font-size: 1.6em;
+  color: black;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  gap: 16px;
+}
+
+.site-nav a {
+  color: black;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+/* DETAILS */
+
+.detail-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.detail-container h1 {
+  font-size: 1.6em;
+  margin: 0 0 12px;
+}
+
+.detail-container table {
+  border-collapse: collapse;
+}
+
+.detail-container th,
+.detail-container td {
+  border: 1px solid black;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.detail-container th {
+  background: #eee;
+}
+
+.button-container {
+  padding-top: 20px;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* NEW ITEM */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 400px;
+  margin: 20px auto 0;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-field label {
+  font-weight: bold;
+}
+
+.form input,
+.form select {
+  padding: 8px;
+  border: 1px solid black;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1em;
+  background: white;
+}
+
+.form .button {
+  align-self: center;
 }

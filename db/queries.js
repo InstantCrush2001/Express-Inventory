@@ -2,7 +2,7 @@ const pool = require("./pool");
 
 // QUERIES ITEMS
 async function getAllItems() {
-  const { rows } = await pool.query("SELECT * FROM tools");
+  const { rows } = await pool.query("SELECT * FROM tools ORDER BY id");
   return rows;
 }
 
